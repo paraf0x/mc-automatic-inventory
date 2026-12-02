@@ -1,5 +1,6 @@
 package dev.chaws.automaticinventory.tasks;
 
+import dev.chaws.automaticinventory.integrations.ContainerLog;
 import dev.chaws.automaticinventory.AutomaticInventory;
 import dev.chaws.automaticinventory.common.DepositRecord;
 import dev.chaws.automaticinventory.configuration.*;
@@ -193,6 +194,7 @@ public class AsyncChestDepositTask extends Thread {
 					if (!this.respectExclusions || InventoryUtilities.isSortableChestInventory(chestInventory, state instanceof Nameable nameable ? nameable.getCustomName() : null)) {
 						var playerInventory = player.getInventory();
 
+						ContainerLog.beforeDeposit(player, block.getLocation());
 						var deposits = InventoryUtilities.depositMatching(playerInventory, chestInventory, false);
 
 						this.runningDepositRecord.totalItems += deposits.totalItems;

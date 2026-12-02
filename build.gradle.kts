@@ -13,7 +13,7 @@ plugins {
 }
 
 group = "dev.chaws.automaticinventory"
-version = "4.3.1"
+version = "4.4.0"
 description = "Automatic Inventory PaperMC Plugin"
 
 repositories {
@@ -22,6 +22,10 @@ repositories {
     maven {
         name = "papermc"
         url = URI("https://repo.papermc.io/repository/maven-public/")
+    }
+    maven {
+        name = "coreprotect"
+        url = URI("https://maven.playpro.com/")
     }
     maven {
         name = "spigotmc"
@@ -41,6 +45,8 @@ dependencies {
     // No NMS is used anywhere in src/, so the plugin compiles against the plain API
     // instead of a paperweight dev bundle — nothing needs remapping.
     compileOnly("io.papermc.paper:paper-api:26.3.build.8-alpha")
+    // Optional: deposits are logged under the player when CoreProtect is installed.
+    compileOnly("net.coreprotect:coreprotect:24.1")
     implementation("org.bstats:bstats-bukkit:3.0.2")
 
     // Add ASM dependency to support Java 25 class files
@@ -74,6 +80,7 @@ bukkitPluginYaml {
     load = BukkitPluginYaml.PluginLoadOrder.STARTUP
     authors = listOf("Chaws", "Pugabyte", "AllTheCode", "RoboMWM", "Big_Scary")
     apiVersion = "26.3"
+    softDepend = listOf("CoreProtect")
     commands.register("autosort") {
         description = "Toggles auto-sorting options."
         permission = "automaticinventory.sortchests"

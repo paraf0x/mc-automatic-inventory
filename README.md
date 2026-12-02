@@ -29,6 +29,10 @@ Aliases: `da`, `dumpitems`, `dumploot`, `depositloot`
 
 Like /DepositAll, but includes your hotbar items and only matches against items in the specific chest you're opening.
 
+### CoreProtect
+
+With [CoreProtect](https://github.com/PlayPro/CoreProtect) installed, every chest that /DepositAll or Quick Deposit fills is logged under the player who deposited, the same as if they had put the items in by hand. `/co lookup`, `/co inspect` and `/co rollback` show and undo those deposits. Without CoreProtect nothing changes.
+
 ### Auto-sort Chests
 
 When a player opens a chest, the contents will be automatically condensed and sorted. Players can disable this or exclude specific chests by renaming them with an asterisk (*).

@@ -1,5 +1,6 @@
 package dev.chaws.automaticinventory.listeners;
 
+import dev.chaws.automaticinventory.integrations.ContainerLog;
 import dev.chaws.automaticinventory.configuration.Features;
 import dev.chaws.automaticinventory.configuration.PlayerConfig;
 import dev.chaws.automaticinventory.messaging.Messages;
@@ -58,6 +59,7 @@ public class QuickDepositListener implements Listener {
 			return;
 		}
 
+		ContainerLog.beforeDeposit(player, clickedBlock.getLocation());
 		var deposits = InventoryUtilities.depositMatching(playerInventory, chestInventory, true);
 
 		//send confirmation message to player with counts deposited.  if none deposited, give instructions on how to set up the chest.
