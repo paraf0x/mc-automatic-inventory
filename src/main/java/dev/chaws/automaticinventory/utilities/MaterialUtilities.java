@@ -14,7 +14,8 @@ public class MaterialUtilities {
 		}
 		return switch (material) {
 			case CHEST, TRAPPED_CHEST, BARREL -> true;
-			default -> MaterialColorTag.SHULKER_BOX.isTagged(material);
+			default -> Tag.COPPER_CHESTS.isTagged(material)
+				|| MaterialColorTag.SHULKER_BOX.isTagged(material);
 		};
 	}
 
@@ -45,7 +46,8 @@ public class MaterialUtilities {
 		}
 		return switch (material) {
 			case AIR, CHEST, TRAPPED_CHEST, HOPPER -> true;
-			default -> Tag.WALL_SIGNS.isTagged(material)
+			default -> Tag.COPPER_CHESTS.isTagged(material)
+				|| Tag.WALL_SIGNS.isTagged(material)
 				|| Tag.SIGNS.isTagged(material);
 		};
 	}

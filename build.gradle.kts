@@ -13,7 +13,7 @@ plugins {
 }
 
 group = "dev.chaws.automaticinventory"
-version = "4.3.0"
+version = "4.3.1"
 description = "Automatic Inventory PaperMC Plugin"
 
 repositories {
@@ -46,9 +46,18 @@ dependencies {
     // Add ASM dependency to support Java 25 class files
     implementation("org.ow2.asm:asm:9.9")
     implementation("org.ow2.asm:asm-commons:9.9")
+
+    testImplementation("io.papermc.paper:paper-api:26.3.build.200-stable")
+    testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v26.3:4.123.0")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.0")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 tasks {
+    test {
+        useJUnitPlatform()
+    }
+
     assemble {
 //        dependsOn(shadowJar)
     }
