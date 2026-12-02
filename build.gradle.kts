@@ -13,7 +13,7 @@ plugins {
 }
 
 group = "dev.chaws.automaticinventory"
-version = "4.4.0"
+version = "4.4.1"
 description = "Automatic Inventory PaperMC Plugin"
 
 repositories {

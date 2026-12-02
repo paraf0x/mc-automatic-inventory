@@ -1,5 +1,6 @@
 package dev.chaws.automaticinventory.tasks;
 
+import dev.chaws.automaticinventory.utilities.ItemUtilities;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -59,7 +60,7 @@ public class InventorySorter implements Runnable {
 		}
 	}
 
-	private static class StackComparator implements Comparator<ItemStack> {
+	static class StackComparator implements Comparator<ItemStack> {
 		@Override
 		public int compare(ItemStack a, ItemStack b) {
 			var result = Integer.compare(b.getMaxStackSize(), a.getMaxStackSize());
@@ -72,21 +73,10 @@ public class InventorySorter implements Runnable {
 				return result;
 			}
 
-            //noinspection removal
-            var aData = a.getData();
-			//noinspection removal
-			var bData = b.getData();
-
-            //noinspection deprecation
-            var aDataData = aData == null ? null : aData.getData();
-			//noinspection deprecation
-			var bDataData = bData == null ? null : bData.getData();
-
-			if (aDataData != null && bDataData != null) {
-				result = Byte.compare(bDataData, aDataData);
-				if (result != 0) {
-					return result;
-				}
+			// Higher damage first, as the legacy durability byte did, without loading legacy support.
+			result = Integer.compare(ItemUtilities.damage(b), ItemUtilities.damage(a));
+			if (result != 0) {
+				return result;
 			}
 
 			result = Integer.compare(b.getAmount(), a.getAmount());

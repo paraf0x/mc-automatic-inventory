@@ -3,20 +3,16 @@ package dev.chaws.automaticinventory.utilities;
 import org.bukkit.block.ShulkerBox;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.BlockStateMeta;
+import org.bukkit.inventory.meta.Damageable;
 import org.bukkit.inventory.meta.PotionMeta;
 
 public class ItemUtilities {
 	public static String getSignature(ItemStack stack) {
 		var signature = stack.getType().name();
 		if (stack.getMaxStackSize() > 1) {
-			// getData will not actually be removed according to the spigot forums
-            //noinspection removal
-            var data = stack.getData();
-			if (data != null) {
-				// getData will not actually be removed according to the spigot forums
-				//noinspection deprecation
-				signature += "." + String.valueOf(data.getData());
-			}
+			// Used to be ItemStack.getData().getData(), the legacy durability byte. That call loads
+			// Paper's legacy material support and stalls the main thread for 10-15 s the first time.
+			signature += "." + damage(stack);
 		}
 
 		var meta = stack.getItemMeta();
@@ -52,6 +48,13 @@ public class ItemUtilities {
 		}
 
 		return signature;
+	}
+
+	/** The item's damage, 0 when it has none. Replaces the legacy durability byte. */
+	public static int damage(ItemStack stack) {
+		return stack.getItemMeta() instanceof Damageable damageable && damageable.hasDamage()
+			? damageable.getDamage()
+			: 0;
 	}
 
 	/**
